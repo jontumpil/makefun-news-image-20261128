@@ -54,8 +54,8 @@ STORIES = [
         "tag": "REPORTED",
         "summary": (
             "Russia said its air defences downed 1,246 Ukrainian "
-            "drones overnight, a record claim Kyiv did not confirm, "
-            "with more than 400 said to be heading for Moscow. "
+            "drones overnight, a record claim Kyiv did not "
+            "confirm. "
             "Ukraine said Russia launched 162 drones, 141 downed or "
             "suppressed, and at least nine civilians died, seven at "
             "an enterprise in Nizhyn. Kyiv offered a Black Sea "
@@ -73,8 +73,8 @@ STORIES = [
             "Minister Pedro Sanchez, with final polls putting the "
             "conservative People's Party ahead and the far-right Vox "
             "third. The two could together win a majority, ending "
-            "eight years of Socialist-led government. Housing costs "
-            "and migration drove the campaign; Sanchez asked for a "
+            "eight years of Socialist-led government. Sanchez asked "
+            "for a "
             "progressive majority, Alberto Feijoo for change."
         ),
     },
@@ -88,8 +88,8 @@ STORIES = [
             "Edi Rama resign, and clashes erupted as protesters "
             "threw stones and petrol bombs at police, who replied "
             "with tear gas and water cannon. The student-led "
-            "protests began in May over a luxury hotel project and "
-            "have run for months. Rama, a Socialist in power since "
+            "protests began in May over a luxury hotel project. "
+            "Rama, a Socialist in power since "
             "2013, has refused to step down."
         ),
     },
@@ -103,9 +103,8 @@ STORIES = [
             "on 1 December, citing security, and long queues formed "
             "at the border as the deadline neared. NATO jets were "
             "scrambled after a drone briefly entered Latvian "
-            "airspace. Tallinn also opened embassies in Baku and "
-            "Yerevan as it tightens its eastern frontier against "
-            "pressure from Moscow."
+            "airspace. Tallinn is tightening its eastern frontier "
+            "against pressure from Moscow."
         ),
     },
     {
@@ -118,8 +117,7 @@ STORIES = [
             "of households after the war in Iran sent wholesale gas "
             "prices surging, under the regulator's new price cap. "
             "The jump adds to cost pressures on families already "
-            "squeezed by food and housing costs, and it lands as "
-            "winter heating demand peaks across Britain."
+            "squeezed by food and housing costs."
         ),
     },
     {
@@ -133,7 +131,7 @@ STORIES = [
             "half before Kristoffer Ajer and Kevin Schade sealed "
             "Brentford's first win there since 1937. Mauricio "
             "Pochettino's home debut left United 19th with one win "
-            "from 12 games, their worst start in four decades. "
+            "from 12 games. "
             "Pochettino said United must accept the reality and "
             "rebuild."
         ),
@@ -148,9 +146,9 @@ STORIES = [
             "aimed at Riyadh and intercepted a ballistic missile "
             "fired at the kingdom's south on Saturday, the "
             "Saudi-led coalition said. Houthi media said Saudi "
-            "airstrikes on Sanaa wounded at least 15 people. The "
-            "cruise missile was the third weapon type fired at "
-            "Saudi Arabia in 72 hours."
+            "airstrikes on Sanaa wounded at least 15 people. It "
+            "was the third weapon type fired at the kingdom in "
+            "72 hours."
         ),
     },
     {
@@ -164,8 +162,7 @@ STORIES = [
             "Gaza City, the charity said, taking its staff killed "
             "in Gaza to 17. Israel's military confirmed the strike "
             "and said the men were Hamas members posing as aid "
-            "workers; MSF rejected the claim, and the World Health "
-            "Organization condemned the attack."
+            "workers; MSF rejected the claim."
         ),
     },
     {
@@ -175,13 +172,13 @@ STORIES = [
         "tag": "CONFIRMED",
         "summary": (
             "US forces disabled the Palau-flagged Pacific Archer "
-            "in the Gulf of Oman, striking its propulsion with "
-            "precision munitions after warnings as it tried to "
-            "breach the naval blockade of Iranian ports. It was "
-            "the second such action against a blockade runner. "
-            "Iran said it shot down a reconnaissance drone over "
-            "the Strait of Hormuz; Washington denied an Iranian "
-            "claim to have hit a US carrier."
+            "in the Gulf of Oman, striking its propulsion after "
+            "warnings as it tried to "
+            "breach the blockade of Iranian ports. It was the "
+            "second such action against a blockade runner. "
+            "Iran said it shot down a drone over Hormuz; "
+            "Washington denied a claim to have hit a US "
+            "carrier."
         ),
     },
     {
@@ -194,8 +191,8 @@ STORIES = [
             "Saturday he would let opposition leader Gadi Eisenkot "
             "serve first in a rotating premiership, taking the "
             "second turn himself, in reports describing two years "
-            "each. Unity-government talks have run three weeks "
-            "with no stable majority in Israel. Eisenkot has not "
+            "each. Unity talks have run three weeks with no "
+            "stable majority. Eisenkot has not "
             "accepted the offer."
         ),
     },
@@ -210,8 +207,7 @@ STORIES = [
             "the pact's committee met for a second time in "
             "Islamabad with Saudi officials. The pledge came hours "
             "after Saudi air defences destroyed a Houthi cruise "
-            "missile aimed at Riyadh. Turkey's foreign minister "
-            "also met his Pakistani counterpart in the capital."
+            "missile aimed at Riyadh."
         ),
     },
     {
@@ -222,11 +218,11 @@ STORIES = [
         "summary": (
             "Storms across both US coasts left nearly 700,000 "
             "homes without power on Friday, flooding roads and "
-            "felling trees as Americans travelled for Thanksgiving. "
-            "Cleanup and power restoration continued on Saturday. "
+            "felling trees as Americans travelled for "
+            "Thanksgiving. "
             "Macy's 100th Thanksgiving parade, postponed for the "
-            "first time in its history by the weather, was finally "
-            "held in New York on Saturday with 100 balloons."
+            "first time in its history, was held in New York on "
+            "Saturday with 100 balloons."
         ),
     },
     {
@@ -240,8 +236,7 @@ STORIES = [
             "losses overwhelmed its capital. The Federal Deposit "
             "Insurance Corporation said insured deposits remained "
             "protected and customers kept access to their money. "
-            "It is the first large US bank failure in two years "
-            "and a test of post-crisis resolution rules."
+            "It is the first large US bank failure in two years."
         ),
     },
     {
@@ -253,9 +248,9 @@ STORIES = [
             "OpenAI countersued Apple, accusing the iPhone maker "
             "of stealing trade secrets through a former employee "
             "and of pressuring suppliers to shun its devices. The "
-            "filing answers Apple's earlier lawsuit in the pair's "
-            "escalating fight over consumer AI hardware. OpenAI, "
-            "maker of ChatGPT, plans its own devices; Apple denies "
+            "filing answers Apple's earlier lawsuit in their "
+            "escalating fight over consumer AI hardware. OpenAI "
+            "plans its own devices; Apple denies "
             "wrongdoing."
         ),
     },
@@ -269,9 +264,8 @@ STORIES = [
             "place at the 2027 Women's World Cup, Ashley Sanchez "
             "scoring three goals in the first half. The rout "
             "completed a dominant qualifying run for the "
-            "Americans, who will start 2027 among the favourites. "
-            "El Salvador never recovered from the early blitz in "
-            "Washington."
+            "Americans. El Salvador never recovered from the "
+            "early blitz."
         ),
     },
     {
@@ -284,9 +278,8 @@ STORIES = [
             "Kenneth Law, who pleaded guilty to 14 counts of "
             "aiding suicide after selling sodium nitrite to buyers "
             "in at least 41 countries. Law apologised in court to "
-            "victims' families. The Ontario case has driven calls "
-            "in several countries to restrict online sales of "
-            "lethal substances."
+            "victims' families. The case has driven calls to "
+            "restrict online sales of lethal substances."
         ),
     },
     {
@@ -300,8 +293,7 @@ STORIES = [
             "patrol, killing eight people. The pilot, Enzo "
             "Espinoza Roque, was the sole survivor and was flown "
             "to Lima for treatment. The VRAEM is a coca-growing "
-            "region where remnants of the Shining Path insurgency "
-            "still operate."
+            "region where Shining Path remnants still operate."
         ),
     },
     {
@@ -315,8 +307,7 @@ STORIES = [
             "families in Peru's Piura region. Ecuador reported 34 "
             "deaths and 47,000 people affected. The Inter-American "
             "Development Bank announced $10 billion over four "
-            "years for Peru, partly to help it cope with El Nino "
-            "damage to homes, roads and crops."
+            "years for Peru, partly for El Nino relief."
         ),
     },
     {
@@ -329,9 +320,8 @@ STORIES = [
             "rejected Argentina's bid to halt oil drilling off "
             "the Falkland Islands, voting 18 to 3 that it lacked "
             "jurisdiction over sovereignty. The ruling clears the "
-            "Sea Lion oil project. President Javier Milei said it "
-            "is not the last word and announced Argentina would "
-            "seek arbitration."
+            "Sea Lion oil project. President Javier Milei said "
+            "Argentina would seek arbitration."
         ),
     },
     {
@@ -344,9 +334,8 @@ STORIES = [
             "Mackenzie guilty of the manslaughter of 123 followers "
             "who starved to death in Shakahola forest after he "
             "told them fasting would let them meet Jesus. Mackenzie "
-            "was convicted with 29 followers. Earlier this month "
-            "he was sentenced to 200 years for the murder of 191 "
-            "people."
+            "was convicted with 29 followers. He was also "
+            "sentenced to 200 years for murdering 191 people."
         ),
     },
     {
@@ -359,9 +348,8 @@ STORIES = [
             "against the Bundibugyo strain of Ebola at Entebbe, "
             "run by the Uganda Virus Research Institute with "
             "Moderna. Bundibugyo is a rarer Ebola strain with no "
-            "licensed vaccine. The trial follows Congo's deadliest "
-            "Ebola outbreak and aims to ready a shot before the "
-            "next emergency."
+            "licensed vaccine. The trial aims to ready a shot "
+            "before the next emergency."
         ),
     },
     {
@@ -375,8 +363,7 @@ STORIES = [
             "Congo's government of stepping up attacks. The "
             "announcement followed a row over threats by Ugandan "
             "army chief Muhoozi Kainerugaba, and Congo asked "
-            "Uganda's ambassador to explain them. Ugandan forces "
-            "have operated in eastern Congo against armed groups."
+            "Uganda's ambassador to explain them."
         ),
     },
     {
@@ -390,8 +377,7 @@ STORIES = [
             "latest attack on shipping off the Horn of Africa. An "
             "armed group also boarded a cargo ship off Yemen's "
             "coast the same day. The seizures revive fears of "
-            "piracy spreading from the Red Sea crisis into the "
-            "Gulf of Aden."
+            "piracy spreading into the Gulf of Aden."
         ),
     },
     {
@@ -400,14 +386,13 @@ STORIES = [
         "source": "AP",
         "tag": "REPORTED",
         "summary": (
-            "An explosion at a depot storing mining explosives "
-            "beside a middle school in Asadabad, Kunar province, "
-            "killed 10 people, most of them students, and wounded "
-            "about 110 on Saturday morning. An interior ministry "
-            "spokesman blamed carelessness at the depot. Children "
-            "were rushed to hospitals across the mountainous "
-            "eastern province, and officials said the toll may "
-            "rise."
+            "An explosion at a mining-explosives depot beside a "
+            "middle school in Asadabad, Kunar province, killed "
+            "10 people, most of them students, and wounded "
+            "about 110 on Saturday morning. A ministry "
+            "spokesman blamed depot carelessness. Children "
+            "were rushed to hospitals; "
+            "officials said the toll may rise."
         ),
     },
     {
@@ -416,13 +401,13 @@ STORIES = [
         "source": "BBC",
         "tag": "REPORTED",
         "summary": (
-            "Prime Minister Narendra Modi's government is reviving "
+            "Narendra Modi's government is reviving "
             "a constitutional bill to expand parliament's seats "
             "and speed up the long-promised women's quota, after "
             "the plan failed in April for lack of support. A "
             "special session is planned to debate the delimitation "
             "package. The changes could reshape representation "
-            "across India's states for a generation."
+            "across India's states."
         ),
     },
     {
@@ -434,10 +419,8 @@ STORIES = [
             "Pakistan's prime minister and army chief spoke by "
             "video link to the country's first astronaut aboard a "
             "Chinese spacecraft, in a call Islamabad hailed as a "
-            "milestone for its space programme. Pakistan has "
-            "deepened space cooperation with Beijing in recent "
-            "years. Officials said more joint missions are "
-            "planned."
+            "milestone for its space programme. Officials said "
+            "more joint missions are planned."
         ),
     },
     {
@@ -447,7 +430,7 @@ STORIES = [
         "tag": "CONFIRMED",
         "summary": (
             "Taiwan's voters backed a return to nuclear power in "
-            "a referendum held with local elections, with "
+            "a referendum, with "
             "7,434,677 votes in favour and 4,557,768 against on "
             "62.79% turnout, clearing the legal threshold. In the "
             "22 city and county races the Kuomintang won 11, the "
@@ -466,8 +449,8 @@ STORIES = [
             "time in 11 years, official data showed, a rare bright "
             "spot in the country's long demographic slide. The "
             "increase may reflect a rise in marriages in 2024. "
-            "Tokyo has spent heavily on childcare support to lift "
-            "one of the world's lowest birth rates."
+            "Tokyo has spent heavily on childcare to lift one of "
+            "the world's lowest birth rates."
         ),
     },
     {
@@ -481,8 +464,8 @@ STORIES = [
             "discounted Iranian crude to Iraqi and other "
             "suppliers, squeezing their margins. The small teapot "
             "refineries long relied on cheap Iranian barrels. "
-            "Whether Tehran wins them back will depend on prices "
-            "and US sanctions once the blockade eases."
+            "Whether Tehran wins them back depends on prices "
+            "and sanctions."
         ),
     },
     {
@@ -495,9 +478,7 @@ STORIES = [
             "a drifting boat, Seoul said, returning them by sea "
             "after they were found in an abandoned vessel. "
             "Repatriations of North Korean fishermen are usually "
-            "handled quietly through maritime channels. The return "
-            "came as Pyongyang deepened economic talks with "
-            "Russia."
+            "handled quietly through maritime channels."
         ),
     },
     {
@@ -510,9 +491,8 @@ STORIES = [
             "about 20 people, including children, witnesses said, "
             "and a rights group put the toll at at least 21. The "
             "group blamed the military, which has fought armed "
-            "opponents across the country since its 2021 coup. "
-            "The strike is the latest mass-casualty attack on "
-            "civilians in the civil war."
+            "opponents since its 2021 coup. It is the latest "
+            "mass-casualty attack on civilians in the war."
         ),
     },
     {
@@ -524,10 +504,9 @@ STORIES = [
             "Chinese-made long-range radar has been spotted at "
             "Cambodia's Ream Naval Base during the Golden Dragon "
             "2026 drills with China's military, satellite watchers "
-            "said. China helped modernise the base, and the radar "
-            "is likely to draw attention in Washington, which "
-            "fears a Chinese foothold on the Gulf of Thailand. "
-            "Phnom Penh denies hosting a foreign base."
+            "said. China helped modernise the base, drawing "
+            "attention in Washington, which fears a Chinese "
+            "foothold on the Gulf of Thailand."
         ),
     },
     {
@@ -541,8 +520,7 @@ STORIES = [
             "Palawan, bringing all of them to safety on Saturday. "
             "The vessel had been taking on water in rough seas. "
             "Rescuers reached the ship after its distress call, "
-            "in one of several maritime incidents reported around "
-            "the archipelago this week."
+            "in one of several maritime incidents this week."
         ),
     },
     {
@@ -556,8 +534,7 @@ STORIES = [
             "Premier Ben Carroll conceded defeat and lost his own "
             "seat. Liberal leader Jess Wilson will become the "
             "first woman to win the Victorian premiership at an "
-            "election, promising to bring back hope. The Greens "
-            "and One Nation also gained support."
+            "election, promising to bring back hope."
         ),
     },
     {
@@ -570,9 +547,7 @@ STORIES = [
             "flooding roads from Queensland to Tasmania as "
             "damaging winds were forecast for New South Wales and "
             "Victoria. The storm band struck on election day in "
-            "Victoria and disrupted travel across several states. "
-            "Emergency services warned residents to avoid flooded "
-            "roads as rivers rose."
+            "Victoria and disrupted travel across several states."
         ),
     },
     {
@@ -585,8 +560,7 @@ STORIES = [
             "in Canberra, in captain Catley's 150th match for her "
             "country. The win continued the Matildas' strong home "
             "form as they build towards the next World Cup cycle "
-            "before a home crowd. Colombia scored once but never "
-            "threatened the result."
+            "before a home crowd."
         ),
     },
     {
@@ -599,9 +573,8 @@ STORIES = [
             "anti-corruption blogger to 10 years in prison, "
             "drawing criticism from press-freedom groups. The "
             "blogger had built a large following exposing graft "
-            "among officials. The sentence is among the harshest "
-            "handed to an online commentator in the country in "
-            "recent years."
+            "among officials. It is among the harshest sentences "
+            "handed to an online commentator there."
         ),
     },
     {
@@ -615,8 +588,7 @@ STORIES = [
             "pro-opposition channel, with warrants issued for 12. "
             "The channel's owner told the BBC officials had "
             "destroyed it. Opposition leader Ozgur Ozel will name "
-            "a presidential candidate on 4 December as pressure "
-            "on critical media grows."
+            "a presidential candidate on 4 December."
         ),
     },
     {
@@ -625,9 +597,9 @@ STORIES = [
         "source": "AP",
         "tag": "CONFIRMED",
         "summary": (
-            "Stocks jumped to close Wall Street's best week in "
-            "more than a year, the S&P 500 rising 1.6% in Friday's "
-            "shortened Black Friday session as AI fears eased. The "
+            "Stocks closed Wall Street's best week in over a "
+            "year, the S&P 500 rising 1.6% in Friday's shortened "
+            "session as AI fears eased. The "
             "Nasdaq gained 2.3%, the Nikkei and Hang Seng 2.1% "
             "each and the FTSE 100 0.8%. Online Black Friday "
             "spending hit $13.1 billion; gold stood at $3,668.5, "
@@ -644,8 +616,8 @@ STORIES = [
             "countries in the next six months as conflict, high "
             "fuel costs and aid cuts collide. The FAO and World "
             "Food Programme named Sudan and Yemen among the worst "
-            "hotspots. The agencies said millions more people face "
-            "acute hunger while relief budgets shrink."
+            "hotspots. Millions more face acute hunger as relief "
+            "budgets shrink."
         ),
     },
 ]
@@ -760,9 +732,9 @@ WEATHER_TEXT = (
 
 # Diary field: dated fixtures the stories themselves announce.
 WEEKEND_TEXT = (
-    "Spain votes Sunday in a snap general election. Macy's parade "
+    "Spain votes Sunday in a snap election. Macy's parade "
     "reran Saturday in New York; Estonia shuts its Russia "
-    "crossings on 1 December."
+    "crossings 1 December."
 )
 
 # The page's labeled fields, in the order a reader meets them:
