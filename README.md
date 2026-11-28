@@ -12,7 +12,7 @@ nuclear revival in a referendum, and Labor loses Victoria after
 
 ## What is inside
 
-- 40 stories with a written summary for every story (47–65 words each),
+- 40 stories with a written summary for every story (38–60 words each),
   a named source and a CONFIRMED / REPORTED tag per story.
 - 13 hand-drawn illustrated scenes: 4 top-story cards and 9 picture
   tiles, plus a schematic world map and a UTC timeline of the day.
