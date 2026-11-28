@@ -5,7 +5,15 @@
 # Layout carried over from the 20261127 r7 page: 40 stories in 5
 # balanced columns, 22 labeled fields (markets + numbers tickers
 # under the title; quote / sport / weather / weekend panels above
-# the stories), picture tiles 29px, story gap 1px.
+# the stories), picture tiles 30px, story gap 1px.
+# Readability pass (a reader said the type looked stacked): story
+# text now runs at an 8px line pitch with a gap under each
+# headline, header bars grew to 11-12px so their letters no longer
+# touch the edges, bold no longer stamps into the next cell (that
+# filled the counters of A/D/O/R and merged letters), and scene
+# art is clipped to its area above each card's banner band so no
+# star or shape can reach the banner text. The space came from
+# trimming a few words from most summaries in stories.py.
 # 20261128 changes: all 13 scene subjects redrawn for Saturday's
 # stories — the four top cards now show the drone barrage over
 # Ukraine, the Kunar school blast, Taiwan's ballot and Victoria's
@@ -187,11 +195,24 @@ class Canvas:
         self.w = w
         self.h = h
         self.buf = bytearray(bg * (w * h))
+        self.clip = None
 
     def _idx(self, x, y):
         return (y * self.w + x) * 3
 
+    def set_clip(self, x, y, w, h):
+        """Restrict all drawing to the given rectangle until it is
+        cleared. Scene painters use it to keep art in its own area."""
+        self.clip = (x, y, x + w, y + h)
+
+    def clear_clip(self):
+        self.clip = None
+
     def px(self, x, y, color):
+        if self.clip is not None:
+            cx0, cy0, cx1, cy1 = self.clip
+            if not (cx0 <= x < cx1 and cy0 <= y < cy1):
+                return
         if 0 <= x < self.w and 0 <= y < self.h:
             i = self._idx(x, y)
             self.buf[i:i + 3] = bytes(color)
@@ -201,6 +222,14 @@ class Canvas:
         y0 = max(0, y)
         x1 = min(self.w, x + w)
         y1 = min(self.h, y + h)
+        if self.clip is not None:
+            cx0, cy0, cx1, cy1 = self.clip
+            x0 = max(x0, cx0)
+            y0 = max(y0, cy0)
+            x1 = min(x1, cx1)
+            y1 = min(y1, cy1)
+            if x1 <= x0 or y1 <= y0:
+                return
         for yy in range(y0, y1):
             base = (yy * self.w + x0) * 3
             self.buf[base:(base + (x1 - x0) * 3)] = bytes(color) * (x1 - x0)
@@ -258,7 +287,11 @@ class Canvas:
                     if cell == "#":
                         if scale == 1:
                             self.px(cx + rx, y + ry, color)
-                            if bold:
+                            if bold and rx + 1 < 5 and row[rx + 1] == ".":
+                                # Thicken only into an empty cell of
+                                # the same glyph: stamping into the
+                                # next letter filled counters (A, D,
+                                # O, R) and merged adjacent letters.
                                 self.px(cx + rx + 1, y + ry, color)
                         else:
                             self.rect(
@@ -317,6 +350,7 @@ def encode_png(canvas):
 
 # ------------------------------------------------------------------- scenes
 def draw_drones(cv, x, y, w, h):
+    cv.set_clip(x, y, w, h - 14)
     cv.rect(x, y, w, h, (16, 22, 38))
     for bx in range(x, y + h - 14, 3):
         pass
@@ -330,18 +364,19 @@ def draw_drones(cv, x, y, w, h):
             cv.rect(bx + 2, wy, 2, 2, (240, 200, 90))
         bx += bw + 2
     cv.rect(x, y + h - 8, w, 8, (10, 12, 20))
-    # Explosions.
-    for ex, ey, r in [(x + 40, y + 22, 9), (x + w - 46, y + 16, 7)]:
+    # Explosions (kept clear of the banner band at the bottom).
+    for ex, ey, r in [(x + 40, y + 12, 8), (x + w - 46, y + 11, 6)]:
         cv.star(ex, ey, r, (255, 170, 40))
         cv.star(ex, ey, r // 2, (255, 230, 120))
     # Drones: small crosses with rotor discs.
-    for dx, dy in [(x + w // 2 - 30, y + 14), (x + w // 2 + 12, y + 26),
+    for dx, dy in [(x + w // 2 - 30, y + 14), (x + w // 2 + 12, y + 22),
                    (x + w // 2 + 44, y + 10)]:
         cv.rect(dx - 7, dy - 1, 14, 2, (200, 205, 215))
         cv.rect(dx - 1, dy - 5, 2, 10, (200, 205, 215))
         cv.circle(dx - 8, dy - 6, 3, (200, 205, 215), fill=False)
         cv.circle(dx + 8, dy - 6, 3, (200, 205, 215), fill=False)
         cv.px(dx, dy, (255, 80, 60))
+    cv.clear_clip()
     cv.rect(x, y + h - 14, w, 14, RED)
     label = "1,246 CLAIMED DOWNED"
     cv.text(x + (w - text_width(label, 1, 5)) // 2, y + h - 12,
@@ -351,6 +386,7 @@ def draw_drones(cv, x, y, w, h):
 def draw_school(cv, x, y, w, h):
     # Asadabad, Kunar: a schoolhouse under a dust cloud after the
     # depot blast next door. Shapes stay flat and bold.
+    cv.set_clip(x, y, w, h - 14)
     cv.rect(x, y, w, h, (150, 190, 220))
     # School building, left of centre.
     bx, by = x + 26, y + 8
@@ -369,6 +405,7 @@ def draw_school(cv, x, y, w, h):
     cv.star(x + w - 62, y + 13, 6, (255, 170, 40))
     cv.star(x + w - 62, y + 13, 3, (255, 230, 120))
     cv.rect(x, y + h - 8, w, 8, (96, 88, 76))
+    cv.clear_clip()
     cv.rect(x, y + h - 14, w, 14, (24, 28, 36))
     label = "ASADABAD, KUNAR"
     cv.text(x + (w - text_width(label, 1, 5)) // 2, y + h - 12,
@@ -377,6 +414,7 @@ def draw_school(cv, x, y, w, h):
 
 def draw_ballot(cv, x, y, w, h):
     # Taiwan votes: a ballot box and paper, warplanes overhead.
+    cv.set_clip(x, y, w, h - 14)
     cv.rect(x, y, w, h, (24, 28, 36))
     # Ballot box, centre-left.
     bx, by = x + 62, y + 9
@@ -391,6 +429,7 @@ def draw_ballot(cv, x, y, w, h):
         cv.line(px, py, px + 12, py + 3, (200, 205, 215))
         cv.line(px + 12, py + 3, px, py + 6, (200, 205, 215))
         cv.line(px + 3, py + 1, px + 3, py + 5, (200, 205, 215))
+    cv.clear_clip()
     cv.rect(x, y + h - 14, w, 14, GOLD)
     label = "REFERENDUM PASSES"
     cv.text(x + (w - text_width(label, 1, 5)) // 2, y + h - 12,
@@ -399,6 +438,7 @@ def draw_ballot(cv, x, y, w, h):
 
 def draw_victoria(cv, x, y, w, h):
     # Victoria votes: Southern Cross over a ballot box.
+    cv.set_clip(x, y, w, h - 14)
     cv.rect(x, y, w, h, (18, 52, 110))
     # Ballot box, left.
     bx, by = x + 22, y + 9
@@ -412,6 +452,7 @@ def draw_victoria(cv, x, y, w, h):
                       (x + w - 24, y + 10, 2), (x + w - 33, y + 15, 2),
                       (x + w - 44, y + 5, 2)]:
         cv.star(sx, sy, r, (255, 255, 255))
+    cv.clear_clip()
     cv.rect(x, y + h - 14, w, 14, (24, 28, 36))
     label = "COALITION WINS"
     cv.text(x + (w - text_width(label, 1, 5)) // 2, y + h - 12,
@@ -591,11 +632,12 @@ def story_height(story, text_w):
     chars = text_w // 5
     hl = wrap_text(story["headline"], chars)
     sm = wrap_text(story["summary"], chars)
-    # Headline lines (7px pitch, bold caps sit tight) + summary lines
-    # at 7px pitch (glyphs are 7px tall; lines touch but never
-    # overlap) + source (7px) + breathing gap (1px; r7 gives the
-    # second pixel to the new desk fields).
-    return len(hl) * 7 + len(sm) * 7 + 7 + 1
+    # Headline lines at an 8px pitch (7px glyphs + 1px of air),
+    # a 1px gap under the headline, summary lines at an 8px pitch,
+    # the source line in an 8px slot, and a 1px gap before the
+    # next story. The old 7px pitch left no leading at all, so
+    # the lines touched and read as one stacked block.
+    return len(hl) * 8 + 1 + len(sm) * 8 + 8 + 1
 
 
 def _adjusted_heights(stories, text_w):
@@ -607,7 +649,7 @@ def _adjusted_heights(stories, text_w):
     for s in stories:
         h = story_height(s, text_w)
         if s["region"] != prev:
-            h += 10
+            h += 12
             prev = s["region"]
         heights.append(h)
     return heights
@@ -667,21 +709,21 @@ def render_page():
 
     # --- Desk tickers: MARKETS AT A GLANCE + THE DAY IN NUMBERS ---------
     y += 1
-    cv.rect(12, y, W - 24, 10, DARK)
+    cv.rect(12, y, W - 24, 11, DARK)
     lx = cv.text(16, y + 2, "MARKETS AT A GLANCE", scale=1, color=GOLD,
                  adv=5, bold=True)
     cv.text(16 + lx + 10, y + 2, "  |  ".join(
         name + " " + value for name, value in MARKETS),
         scale=1, color=(255, 255, 255), adv=5)
-    y += 12
-    cv.rect(12, y, W - 24, 10, LIGHT)
+    y += 13
+    cv.rect(12, y, W - 24, 11, LIGHT)
     cv.rect(12, y, W - 24, 1, INK)
-    cv.rect(12, y + 9, W - 24, 1, INK)
+    cv.rect(12, y + 10, W - 24, 1, INK)
     lx = cv.text(16, y + 2, "THE DAY IN NUMBERS", scale=1, color=RED,
                  adv=5, bold=True)
     cv.text(16 + lx + 10, y + 2, "  |  ".join(NUMBERS), scale=1,
             color=INK, adv=5)
-    y += 12
+    y += 13
 
     # --- Top illustrated cards ------------------------------------------
     card_y = y
@@ -702,7 +744,7 @@ def render_page():
             cv.text(cx + 4, hy, line, scale=1, color=INK, adv=5, bold=True)
             hy += 9
         cv.text(cx + 4, hy, top["caption"], scale=1, color=GREY, adv=5)
-    y = card_y + card_h + 2
+    y = card_y + card_h + 1
 
     # --- DATE CHECK + map + timeline strip -------------------------------
     strip_y = y
@@ -728,7 +770,7 @@ def render_page():
         dy += 8
     # Schematic world map, right ~330px.
     mx = W - 12 - 350
-    my = strip_y + 4
+    my = strip_y + 3
     cv.text(mx, my, "WORLD MAP - 11 REGIONS", scale=1, color=INK, adv=5,
             bold=True)
     my += 8
@@ -736,9 +778,9 @@ def render_page():
         cv.rect(mx + cx0, my + cy0, cw, ch, (150, 180, 205))
     for (px, py) in MAP_DOTS:
         cv.circle(mx + px, my + py, 2, RED)
-    cv.text(mx, my + 58, "RED DOTS: TOP STORY REGIONS", scale=1,
+    cv.text(mx, my + 57, "RED DOTS: TOP STORY REGIONS", scale=1,
             color=GREY, adv=5)
-    y = strip_y + strip_h + 2
+    y = strip_y + strip_h + 1
 
     # --- DAY IN PICTURES band: 9 mini scenes ----------------------------
     band_y = y
@@ -749,7 +791,7 @@ def render_page():
             color=GREY, adv=5)
     tile_y = band_y + 9
     tile_w = (W - 16 - 8 * 2) // 9
-    tile_h = 29
+    tile_h = 30
     for i, (key, caption) in enumerate(PICTURES):
         tx = 8 + i * (tile_w + 2)
         cv.rect(tx, tile_y, tile_w, tile_h, (255, 255, 255))
@@ -757,12 +799,16 @@ def render_page():
         cv.rect(tx, tile_y + tile_h - 1, tile_w, 1, INK)
         cv.rect(tx, tile_y, 1, tile_h, INK)
         cv.rect(tx + tile_w - 1, tile_y, 1, tile_h, INK)
-        MINIS[key](cv, tx + 2, tile_y + 2, tile_w - 4, tile_h - 13)
-        cv.rect(tx + 1, tile_y + tile_h - 10, tile_w - 2, 9, DARK)
+        # Mini scenes are clipped to their 16px area, so a spike or
+        # ray can never reach the caption band below them.
+        cv.set_clip(tx + 2, tile_y + 2, tile_w - 4, 16)
+        MINIS[key](cv, tx + 2, tile_y + 2, tile_w - 4, 16)
+        cv.clear_clip()
+        cv.rect(tx + 1, tile_y + tile_h - 11, tile_w - 2, 10, DARK)
         cw = text_width(caption, 1, 5)
         cv.text(tx + (tile_w - cw) // 2, tile_y + tile_h - 9, caption,
                 scale=1, color=(255, 255, 255), adv=5, bold=True)
-    y = tile_y + tile_h + 2
+    y = tile_y + tile_h + 1
 
     # --- Desk field panels: quote, sport, weather, weekend --------------
     panels = [
@@ -772,7 +818,7 @@ def render_page():
         ("THE WEEKEND AHEAD", WEEKEND_TEXT),
     ]
     panel_w = (W - 16 - 3 * 2) // 4
-    panel_h = 33
+    panel_h = 36
     for i, (label, body) in enumerate(panels):
         px0 = 8 + i * (panel_w + 2)
         cv.rect(px0, y, panel_w, panel_h, (255, 255, 255))
@@ -780,14 +826,14 @@ def render_page():
         cv.rect(px0, y + panel_h - 1, panel_w, 1, INK)
         cv.rect(px0, y, 1, panel_h, INK)
         cv.rect(px0 + panel_w - 1, y, 1, panel_h, INK)
-        cv.rect(px0, y, panel_w, 10, DARK)
+        cv.rect(px0, y, panel_w, 11, DARK)
         cv.text(px0 + 4, y + 2, label, scale=1, color=(255, 255, 255),
                 adv=5, bold=True)
-        ty = y + 11
+        ty = y + 12
         for line in wrap_text(body, (panel_w - 8) // 5):
             cv.text(px0 + 4, ty, line, scale=1, color=INK, adv=5)
-            ty += 7
-    y += panel_h + 1
+            ty += 8
+    y += panel_h
 
     # --- Stories in 5 balanced columns -----------------------------------
     stories_top = y
@@ -805,22 +851,23 @@ def render_page():
         cy = stories_top
         for story, sh in col:
             if story["region"] != prev_region:
-                cv.rect(cx, cy, col_w, 10, DARK)
+                cv.rect(cx, cy, col_w, 12, DARK)
                 cv.text(cx + 3, cy + 2, story["region"], scale=1,
                         color=(255, 255, 255), adv=5, bold=True)
-                cy += 10
+                cy += 12
                 prev_region = story["region"]
             hy = cy
             for line in wrap_text(story["headline"], text_w // 5):
                 cv.text(cx + 2, hy, line, scale=1, color=INK, adv=5,
                         bold=True)
-                hy += 7
+                hy += 8
+            hy += 1
             for line in wrap_text(story["summary"], text_w // 5):
                 cv.text(cx + 2, hy, line, scale=1, color=INK, adv=5)
-                hy += 7
+                hy += 8
             cv.text(cx + 2, hy, story["source"] + " - " + story["tag"],
                     scale=1, color=GREY, adv=5)
-            hy += 7
+            hy += 8
             cy = hy + 1
         max_h = max(max_h, cy - stories_top)
 
