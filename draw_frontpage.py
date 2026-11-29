@@ -2,18 +2,16 @@
 # Pure standard library: hand-built 5x7 bitmap font, raw PNG encoder
 # (zlib + struct, no Pillow, no third-party code). Deterministic output:
 # same input data always yields the same bytes.
-# Layout carried over from the 20261127 r7 page: 40 stories in 5
-# balanced columns, 22 labeled fields (markets + numbers tickers
-# under the title; quote / sport / weather / weekend panels above
-# the stories), picture tiles 30px, story gap 1px.
+# Layout carried over from the 20261127 r7 page: stories in 5
+# balanced columns, labeled fields (markets + numbers + technology /
+# late-results tickers under the title; quote / sport / weather /
+# weekend panels above the stories), picture tiles 30px.
 # Readability pass (a reader said the type looked stacked): story
-# text now runs at an 8px line pitch with a gap under each
-# headline, header bars grew to 11-12px so their letters no longer
-# touch the edges, bold no longer stamps into the next cell (that
-# filled the counters of A/D/O/R and merged letters), and scene
-# art is clipped to its area above each card's banner band so no
-# star or shape can reach the banner text. The space came from
-# trimming a few words from most summaries in stories.py.
+# text runs at an 8px line pitch, header bars grew to 11-12px so
+# their letters no longer touch the edges, bold no longer stamps
+# into the next cell (that filled the counters of A/D/O/R and merged
+# letters), and scene art is clipped to its area above each card's
+# banner band so no star or shape can reach the banner text.
 # 20261128 changes: all 13 scene subjects redrawn for Saturday's
 # stories — the four top cards now show the drone barrage over
 # Ukraine, the Kunar school blast, Taiwan's ballot and Victoria's
@@ -23,6 +21,12 @@
 # page-centering helper and overdrew each other (now centered per
 # card), and _sin/_cos diverged at large starburst angles, throwing
 # ~130px stray rays across the cards (now range-reduced).
+# Late revision (47 stories, 24 fields): a third ticker row carries
+# the TECHNOLOGY and LATE RESULTS fields; top cards slimmed to 66px
+# and desk panels to 28px (their texts now fit two lines); the two
+# 1px story gaps were dropped so all 47 stories fit the columns at
+# the same 8px pitch; scene banners and tile captions now carry a
+# key fact each (the Kunar toll, the referendum share, the 123).
 
 import struct
 import zlib
@@ -30,6 +34,7 @@ import zlib
 from stories import (
     DATE_CHECK,
     FIELD_NAMES,
+    LATE_TICKER,
     MARKETS,
     NUMBERS,
     PICTURES,
@@ -37,6 +42,7 @@ from stories import (
     REGIONS,
     SPORT_TEXT,
     STORIES,
+    TECH_TICKER,
     TIMELINE,
     TITLE,
     TOP_STORIES,
@@ -407,7 +413,7 @@ def draw_school(cv, x, y, w, h):
     cv.rect(x, y + h - 8, w, 8, (96, 88, 76))
     cv.clear_clip()
     cv.rect(x, y + h - 14, w, 14, (24, 28, 36))
-    label = "ASADABAD, KUNAR"
+    label = "10 DEAD, 110 HURT"
     cv.text(x + (w - text_width(label, 1, 5)) // 2, y + h - 12,
             label, scale=1, color=(255, 255, 255), adv=5, bold=True)
 
@@ -431,7 +437,7 @@ def draw_ballot(cv, x, y, w, h):
         cv.line(px + 3, py + 1, px + 3, py + 5, (200, 205, 215))
     cv.clear_clip()
     cv.rect(x, y + h - 14, w, 14, GOLD)
-    label = "REFERENDUM PASSES"
+    label = "REFERENDUM: 62.79% IN"
     cv.text(x + (w - text_width(label, 1, 5)) // 2, y + h - 12,
             label, scale=1, color=INK, adv=5, bold=True)
 
@@ -454,7 +460,7 @@ def draw_victoria(cv, x, y, w, h):
         cv.star(sx, sy, r, (255, 255, 255))
     cv.clear_clip()
     cv.rect(x, y + h - 14, w, 14, (24, 28, 36))
-    label = "COALITION WINS"
+    label = "12 YEARS OF LABOR END"
     cv.text(x + (w - text_width(label, 1, 5)) // 2, y + h - 12,
             label, scale=1, color=(255, 255, 255), adv=5, bold=True)
 
@@ -633,11 +639,12 @@ def story_height(story, text_w):
     hl = wrap_text(story["headline"], chars)
     sm = wrap_text(story["summary"], chars)
     # Headline lines at an 8px pitch (7px glyphs + 1px of air),
-    # a 1px gap under the headline, summary lines at an 8px pitch,
-    # the source line in an 8px slot, and a 1px gap before the
-    # next story. The old 7px pitch left no leading at all, so
-    # the lines touched and read as one stacked block.
-    return len(hl) * 8 + 1 + len(sm) * 8 + 8 + 1
+    # summary lines at an 8px pitch, and the source line in an 8px
+    # slot. The old 7px pitch left no leading at all, so the lines
+    # touched and read as one stacked block. The late revision
+    # dropped the extra 1px gaps around the summary so 47 stories
+    # fit at this pitch.
+    return len(hl) * 8 + len(sm) * 8 + 8
 
 
 def _adjusted_heights(stories, text_w):
@@ -702,20 +709,19 @@ def render_page():
                    adv=6)
 
     # --- Title formula line (carries the date, so no separate dateline) --
-    y = 42
+    y = 40
     for line in wrap_text(TITLE, 166):
         cv.text(12, y, line, scale=1, color=INK, adv=6, bold=True)
         y += 9
 
     # --- Desk tickers: MARKETS AT A GLANCE + THE DAY IN NUMBERS ---------
-    y += 1
     cv.rect(12, y, W - 24, 11, DARK)
     lx = cv.text(16, y + 2, "MARKETS AT A GLANCE", scale=1, color=GOLD,
                  adv=5, bold=True)
     cv.text(16 + lx + 10, y + 2, "  |  ".join(
         name + " " + value for name, value in MARKETS),
         scale=1, color=(255, 255, 255), adv=5)
-    y += 13
+    y += 12
     cv.rect(12, y, W - 24, 11, LIGHT)
     cv.rect(12, y, W - 24, 1, INK)
     cv.rect(12, y + 10, W - 24, 1, INK)
@@ -723,11 +729,24 @@ def render_page():
                  adv=5, bold=True)
     cv.text(16 + lx + 10, y + 2, "  |  ".join(NUMBERS), scale=1,
             color=INK, adv=5)
-    y += 13
+    y += 12
+    # --- Third ticker row: TECHNOLOGY + LATE RESULTS fields ------------
+    cv.rect(12, y, W - 24, 11, LIGHT)
+    cv.rect(12, y, W - 24, 1, INK)
+    cv.rect(12, y + 10, W - 24, 1, INK)
+    lx = cv.text(16, y + 2, "TECHNOLOGY", scale=1, color=RED,
+                 adv=5, bold=True)
+    cv.text(16 + lx + 10, y + 2, "  |  ".join(TECH_TICKER), scale=1,
+            color=INK, adv=5)
+    lx = cv.text(520, y + 2, "LATE RESULTS", scale=1, color=RED,
+                 adv=5, bold=True)
+    cv.text(520 + lx + 10, y + 2, "  |  ".join(LATE_TICKER), scale=1,
+            color=INK, adv=5)
+    y += 12
 
     # --- Top illustrated cards ------------------------------------------
     card_y = y
-    card_h = 70
+    card_h = 66
     card_w = (W - 24 - 3 * 6) // 4
     for i, top in enumerate(TOP_STORIES):
         cx = 12 + i * (card_w + 6)
@@ -736,15 +755,15 @@ def render_page():
         cv.rect(cx, card_y + card_h - 1, card_w, 1, INK)
         cv.rect(cx, card_y, 1, card_h, INK)
         cv.rect(cx + card_w - 1, card_y, 1, card_h, INK)
-        SCENES[top["scene"]](cv, cx + 3, card_y + 3, card_w - 6, 34)
-        cv.text(cx + 4, card_y + 42, top["kicker"], scale=1, color=RED,
+        SCENES[top["scene"]](cv, cx + 3, card_y + 3, card_w - 6, 30)
+        cv.text(cx + 4, card_y + 38, top["kicker"], scale=1, color=RED,
                 adv=5, bold=True)
-        hy = card_y + 52
+        hy = card_y + 48
         for line in wrap_text(top["headline"], (card_w - 8) // 5):
             cv.text(cx + 4, hy, line, scale=1, color=INK, adv=5, bold=True)
             hy += 9
         cv.text(cx + 4, hy, top["caption"], scale=1, color=GREY, adv=5)
-    y = card_y + card_h + 1
+    y = card_y + card_h
 
     # --- DATE CHECK + map + timeline strip -------------------------------
     strip_y = y
@@ -791,7 +810,7 @@ def render_page():
             color=GREY, adv=5)
     tile_y = band_y + 9
     tile_w = (W - 16 - 8 * 2) // 9
-    tile_h = 30
+    tile_h = 28
     for i, (key, caption) in enumerate(PICTURES):
         tx = 8 + i * (tile_w + 2)
         cv.rect(tx, tile_y, tile_w, tile_h, (255, 255, 255))
@@ -808,7 +827,7 @@ def render_page():
         cw = text_width(caption, 1, 5)
         cv.text(tx + (tile_w - cw) // 2, tile_y + tile_h - 9, caption,
                 scale=1, color=(255, 255, 255), adv=5, bold=True)
-    y = tile_y + tile_h + 1
+    y = tile_y + tile_h
 
     # --- Desk field panels: quote, sport, weather, weekend --------------
     panels = [
@@ -818,7 +837,7 @@ def render_page():
         ("THE WEEKEND AHEAD", WEEKEND_TEXT),
     ]
     panel_w = (W - 16 - 3 * 2) // 4
-    panel_h = 36
+    panel_h = 28
     for i, (label, body) in enumerate(panels):
         px0 = 8 + i * (panel_w + 2)
         cv.rect(px0, y, panel_w, panel_h, (255, 255, 255))
@@ -861,14 +880,13 @@ def render_page():
                 cv.text(cx + 2, hy, line, scale=1, color=INK, adv=5,
                         bold=True)
                 hy += 8
-            hy += 1
             for line in wrap_text(story["summary"], text_w // 5):
                 cv.text(cx + 2, hy, line, scale=1, color=INK, adv=5)
                 hy += 8
             cv.text(cx + 2, hy, story["source"] + " - " + story["tag"],
                     scale=1, color=GREY, adv=5)
             hy += 8
-            cy = hy + 1
+            cy = hy
         max_h = max(max_h, cy - stories_top)
 
     stats = {
